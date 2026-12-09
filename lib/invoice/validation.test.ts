@@ -105,6 +105,12 @@ describe("invoiceDataSchema", () => {
     assert.ok(codes(r).includes("too_small"));
   });
 
+  it("rejects an empty items array", () => {
+    const r = invoiceDataSchema.safeParse({ ...validInvoice, items: [] });
+    assert.ok(!r.success, "expected a zero-item invoice to be rejected");
+    assert.ok(codes(r).includes("too_small"));
+  });
+
   it("rejects tax rate outside [0, 100]", () => {
     assert.ok(
       !invoiceDataSchema.safeParse({ ...validInvoice, taxRate: 150 }).success,

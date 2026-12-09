@@ -77,7 +77,10 @@ export const invoiceDataSchema = z.object({
   invoiceNumber: shortText(100),
   issueDate: isoDate,
   dueDate: isoDate,
-  items: z.array(invoiceItemSchema).max(500),
+  items: z
+    .array(invoiceItemSchema)
+    .min(1, "At least one line item is required")
+    .max(500),
   notes: z.string().max(5000).optional(),
   taxEnabled: z.boolean(),
   taxRate: z

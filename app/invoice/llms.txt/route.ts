@@ -54,7 +54,7 @@ The table below is the human summary of that schema.
 | invoiceNumber | string | required | non-empty |
 | issueDate | string | required | yyyy-mm-dd, e.g. "2025-06-01" |
 | dueDate | string | required | yyyy-mm-dd, e.g. "2025-06-08" |
-| items | array | required | each: \`{ id, description, quantity, unitPrice, notes? }\` — \`id\` is a required string, \`description\` non-empty, \`quantity\` and \`unitPrice\` numbers >= 0 |
+| items | array | required | at least 1 entry; each: \`{ id, description, quantity, unitPrice, notes? }\` — \`id\` is a required string, \`description\` non-empty, \`quantity\` and \`unitPrice\` numbers >= 0 |
 | taxEnabled | boolean | required | |
 | taxRate | number | required | percent, 0–100 |
 | templateKey | string | "default" | one of: default, stripe, apex, granite, evergreen |
@@ -75,7 +75,7 @@ renders.
 
 ### Three ways to get a 400
 
-1. **Omitting \`items[].id\`.** It is required. Use \`"1"\`, \`"2"\`, … if you have nothing better.
+1. **Omitting \`items[].id\`, or sending an empty \`items\` array.** \`id\` is required (use \`"1"\`, \`"2"\`, … if you have nothing better); \`items\` needs at least one entry.
 2. **Omitting \`taxRate\` when \`taxEnabled\` is false.** Both fields are always required; send \`"taxRate": 0\`.
 3. **Dates in any format but \`yyyy-mm-dd\`.** "01/06/2025" and ISO timestamps are rejected.
 
