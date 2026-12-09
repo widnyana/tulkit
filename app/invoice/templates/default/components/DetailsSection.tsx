@@ -52,25 +52,26 @@ export const DefaultTemplateDetailsSection = ({
         >
           {invoiceData.recipient.address || ""}
         </Text>
-        {/* Always render optional fields to avoid reconciliation bugs */}
-        <Text
-          style={[
-            defaultTemplateStyles.contactValue,
-            defaultTemplateStyles.recipientInfoText,
-            { display: invoiceData.recipient.email ? "flex" : "none" },
-          ]}
-        >
-          {invoiceData.recipient.email || ""}
-        </Text>
-        <Text
-          style={[
-            defaultTemplateStyles.contactValue,
-            defaultTemplateStyles.recipientInfoText,
-            { display: invoiceData.recipient.phone ? "flex" : "none" },
-          ]}
-        >
-          {invoiceData.recipient.phone || ""}
-        </Text>
+        {invoiceData.recipient.email && (
+          <Text
+            style={[
+              defaultTemplateStyles.contactValue,
+              defaultTemplateStyles.recipientInfoText,
+            ]}
+          >
+            {invoiceData.recipient.email}
+          </Text>
+        )}
+        {invoiceData.recipient.phone && (
+          <Text
+            style={[
+              defaultTemplateStyles.contactValue,
+              defaultTemplateStyles.recipientInfoText,
+            ]}
+          >
+            {invoiceData.recipient.phone}
+          </Text>
+        )}
         <Text
           style={[
             defaultTemplateStyles.label,

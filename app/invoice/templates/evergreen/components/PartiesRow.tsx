@@ -26,23 +26,12 @@ export const EvergreenTemplatePartiesRow = ({
       <Text style={s.label}>BILLED TO</Text>
       <Text style={s.partyName}>{invoiceData.recipient.name || ""}</Text>
       <Text style={s.partyDetail}>{invoiceData.recipient.address || ""}</Text>
-      {/* Always render optional fields to avoid reconciliation bugs */}
-      <Text
-        style={[
-          s.partyDetail,
-          { display: invoiceData.recipient.email ? "flex" : "none" },
-        ]}
-      >
-        {invoiceData.recipient.email || ""}
-      </Text>
-      <Text
-        style={[
-          s.partyDetail,
-          { display: invoiceData.recipient.phone ? "flex" : "none" },
-        ]}
-      >
-        {invoiceData.recipient.phone || ""}
-      </Text>
+      {invoiceData.recipient.email && (
+        <Text style={s.partyDetail}>{invoiceData.recipient.email}</Text>
+      )}
+      {invoiceData.recipient.phone && (
+        <Text style={s.partyDetail}>{invoiceData.recipient.phone}</Text>
+      )}
     </View>
     <View style={s.partyColRight}>
       <Text style={s.label}>ISSUE DATE</Text>
