@@ -146,11 +146,16 @@ const InvoiceForm: React.FC<InvoiceFormProps> = ({
         canvas.width = width;
         canvas.height = height;
 
-        // Draw image on canvas
+        // Flatten alpha: canvas defaults to an RGBA context, and an RGBA
+        // PNG from an otherwise-opaque source image has tripped up PDF
+        // image decoders before. Paint an opaque background first so the
+        // exported PNG is RGB.
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, width, height);
         ctx.drawImage(img, 0, 0, width, height);
 
         // Convert to PNG base64
-        const pngBase64 = canvas.toDataURL("image/png", 0.9);
+        const pngBase64 = canvas.toDataURL("image/png");
 
         console.log("Logo converted to PNG, length:", pngBase64.length);
         setLogoPreview(pngBase64);
@@ -1134,11 +1139,13 @@ const InvoiceForm: React.FC<InvoiceFormProps> = ({
                       canvas.width = width;
                       canvas.height = height;
 
-                      // Draw image on canvas
+                      // Flatten alpha: see the logo upload above for why.
+                      ctx.fillStyle = "#ffffff";
+                      ctx.fillRect(0, 0, width, height);
                       ctx.drawImage(img, 0, 0, width, height);
 
                       // Convert to PNG base64
-                      const pngBase64 = canvas.toDataURL("image/png", 0.9);
+                      const pngBase64 = canvas.toDataURL("image/png");
 
                       setValue("paymentInfo.paymentQRCode", pngBase64);
                       toast.success("QR code uploaded successfully");

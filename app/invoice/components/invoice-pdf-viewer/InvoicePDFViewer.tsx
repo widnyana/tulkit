@@ -13,37 +13,27 @@ interface InvoicePDFViewerProps {
 const InvoicePDFViewer: React.FC<InvoicePDFViewerProps> = ({ invoiceData }) => {
   // Generate a key based on critical fields to force remount on changes
   // This prevents React reconciliation bugs in @react-pdf/renderer
+  // Deliberately NOT sender.name/recipient.name (or any other plain text
+  // field): those change on every keystroke, and a full PDFViewer remount
+  // re-decodes every embedded image from scratch. Only fields that change
+  // the document's structure or embedded assets belong here.
   const dataKey = useMemo(() => {
     const parts = [
       invoiceData.templateKey || "default",
-      invoiceData.invoiceNumber,
-      invoiceData.issueDate,
-      invoiceData.dueDate,
       invoiceData.logo ? "has-logo" : "no-logo",
       invoiceData.paymentInfo?.paymentQRCode ? "has-qr" : "no-qr",
-      invoiceData.notes || "no-notes",
       invoiceData.items.length,
       invoiceData.taxEnabled ? "tax-on" : "tax-off",
-      invoiceData.taxRate,
       invoiceData.currency,
-      invoiceData.sender.name,
-      invoiceData.recipient.name,
     ];
     return parts.join("-");
   }, [
     invoiceData.templateKey,
-    invoiceData.invoiceNumber,
-    invoiceData.issueDate,
-    invoiceData.dueDate,
     invoiceData.logo,
     invoiceData.paymentInfo?.paymentQRCode,
-    invoiceData.notes,
     invoiceData.items.length,
     invoiceData.taxEnabled,
-    invoiceData.taxRate,
     invoiceData.currency,
-    invoiceData.sender.name,
-    invoiceData.recipient.name,
   ]);
 
   return (
