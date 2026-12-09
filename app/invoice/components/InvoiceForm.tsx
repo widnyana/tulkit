@@ -19,7 +19,7 @@ import {
   X,
 } from "lucide-react";
 import Image from "next/image";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Controller, useFieldArray, useForm } from "react-hook-form";
 import { toast } from "sonner";
 import {
@@ -80,22 +80,51 @@ const InvoiceForm: React.FC<InvoiceFormProps> = ({
   const taxAmount = taxEnabled ? subtotal * (taxRate / 100) : 0;
   const total = subtotal + taxAmount;
 
-  // Effect to debounce saving to localStorage
+  // Last validation failure reported to the user, so an unfixed field
+  // doesn't re-toast the identical message on every debounce tick.
+  const lastSaveErrorRef = useRef<string | null>(null);
+
+  // Effect to debounce saving to localStorage.
   useEffect(() => {
+    // One shared timer: watch()'s per-change callback doesn't get its
+    // previous return value invoked as cleanup (that's a useEffect
+    // convention, not something this subscription honors), so without an
+    // explicit clear here every keystroke left its own 500ms timer running
+    // — harmless when they all resolve to the same final value, but wasteful,
+    // and an easy source of surprise if the firing order ever changes.
+    let timeoutId: ReturnType<typeof setTimeout> | undefined;
+
     const subscription = watch((value) => {
-      const timeoutId = setTimeout(() => {
-        // Validate the current form data before saving
+      if (timeoutId) clearTimeout(timeoutId);
+      timeoutId = setTimeout(() => {
+        // Validate the current form data before saving. A failure here
+        // used to be silent: nothing saved, nothing reached the live
+        // preview/download, and the user had no way to know why — any one
+        // invalid or still-empty required field (even one unrelated to
+        // what they just changed) quietly froze the whole invoice on
+        // stale data.
         const validated = invoiceDataSchema.safeParse(value);
         if (validated.success) {
+          lastSaveErrorRef.current = null;
           saveInvoice(validated.data);
           onDataChange(validated.data);
+          return;
+        }
+        const issue = validated.error.issues[0];
+        const message = issue
+          ? `Not saved yet: ${issue.path.join(".") || "form"} — ${issue.message}`
+          : "Not saved yet: invoice data is invalid";
+        if (lastSaveErrorRef.current !== message) {
+          lastSaveErrorRef.current = message;
+          toast.error(message);
         }
       }, 500); // 500ms debounce
-
-      return () => clearTimeout(timeoutId);
     });
 
-    return () => subscription.unsubscribe();
+    return () => {
+      if (timeoutId) clearTimeout(timeoutId);
+      subscription.unsubscribe();
+    };
   }, [watch, onDataChange]);
 
   const handleLogoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
