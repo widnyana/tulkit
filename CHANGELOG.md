@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.2.1] - 2026-12-09
+
+### Bug Fixes
+
+- b3a38f9 fix(hooks): gate pre-push on both pnpm and bun audits
+- 07393ed fix(deps): force patched dompurify and audit pnpm lockfile
+- e5d724e fix(invoice): stop stale tax row and payment method mismatches
+
+### Other
+
+- 7e9c487 chore(deps): update lockfile for dompurify override
+- 90ee6c0 chore: migrate tool pins from .tool-versions to mise.toml
+- a472b67 chore(deps): update direct dependencies to latest
+
 ## [1.2.0] - 2026-11-24
 
 ### Features
