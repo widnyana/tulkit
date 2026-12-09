@@ -105,8 +105,17 @@ const InvoiceForm: React.FC<InvoiceFormProps> = ({
         // stale data.
         const validated = invoiceDataSchema.safeParse(value);
         if (validated.success) {
-          lastSaveErrorRef.current = null;
-          saveInvoice(validated.data);
+          // The live preview/download still work from in-memory state even
+          // when the persist fails — only a reload loses the work — but the
+          // user needs to know that's the deal they're getting right now.
+          const persisted = saveInvoice(validated.data);
+          const message = persisted
+            ? null
+            : "Couldn't save to local storage (quota exceeded?) — your changes won't survive a reload.";
+          if (message !== lastSaveErrorRef.current) {
+            lastSaveErrorRef.current = message;
+            if (message) toast.error(message);
+          }
           onDataChange(validated.data);
           return;
         }

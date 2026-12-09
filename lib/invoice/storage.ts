@@ -1,5 +1,5 @@
-import { invoiceDataSchema } from "./validation";
-import type { InvoiceData } from "./types";
+import { invoiceDataSchema } from "./validation.ts";
+import type { InvoiceData } from "./types.ts";
 
 const INVOICE_STORAGE_KEY = "tulkit_invoice_data";
 
@@ -31,16 +31,22 @@ export function loadInvoice(): InvoiceData | null {
   }
 }
 
-export function saveInvoice(data: InvoiceData): void {
+// Returns whether the write actually landed. A quota-exceeded (or any other)
+// write failure was previously swallowed to console.error only — the caller,
+// and the user, had no way to tell "saved" from "looked like it saved, but a
+// reload loses everything."
+export function saveInvoice(data: InvoiceData): boolean {
   if (typeof window === "undefined") {
-    return;
+    return false;
   }
 
   try {
     // data is already trusted (form state only updates after schema validation).
     window.localStorage.setItem(INVOICE_STORAGE_KEY, JSON.stringify(data));
+    return true;
   } catch (error) {
     console.error("Error saving invoice data to storage", error);
+    return false;
   }
 }
 
