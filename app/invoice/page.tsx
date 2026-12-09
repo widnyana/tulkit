@@ -46,8 +46,13 @@ const InvoicePage = () => {
       setInvoiceData((prev) => mergeInvoiceWithDefaults(prev, parsed.data));
       toast.success("Invoice imported");
       setFormVersion((v) => v + 1);
-    } catch {
-      toast.error("Could not read file as JSON");
+    } catch (error) {
+      // A malformed-JSON SyntaxError carries a specific, actionable message
+      // ("Unexpected token ... in JSON at position 42") — the same level of
+      // detail the zod branch above already surfaces for a schema failure.
+      // Swallowing it behind one generic phrase threw that away.
+      const detail = error instanceof Error ? error.message : "unknown error";
+      toast.error(`Could not read file as JSON: ${detail}`);
     }
   };
 
