@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.2.4] - 2026-12-09
+
+### Bug Fixes
+
+- d7fabc2 fix(invoice): keep the actual JSON parse error in the import-failure toast
+- bf51029 fix(invoice): surface localStorage write failures instead of swallowing them
+- 4248a39 fix(invoice): require at least one line item
+- 97e752b fix(invoice): stop reserving blank space for empty recipient email/phone
+- df99afc fix(invoice): parse yyyy-mm-dd invoice dates in local time, not UTC
+- 5edf1f1 fix(invoice): surface the debounced save's validation failures to the user
+- 922a1d6 fix(invoice): gate preview and download on the real invoice schema
+- 97ce40c fix: move tip jar link to bottom of footer meta column
+- 9055585 fix(invoice): flatten canvas-exported images and stop unneeded PDF remounts
+- 6a2eca2 fix(invoice): enforce the API body-size cap against real bytes read
+
 ## [1.2.3] - 2026-12-09
 
 ### Other
