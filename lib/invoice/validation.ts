@@ -64,6 +64,7 @@ export const invoiceRecipientSchema = z.object({
 
 export const paymentInformationSchema = z.object({
   bankName: z.string().max(500).optional(),
+  accountName: z.string().max(500).optional(),
   accountNumber: z.string().max(100).optional(),
   routingCode: z.string().max(100).optional(),
   paymentMethods: z.array(z.string().max(100)).max(20).optional(),

@@ -16,6 +16,7 @@ export const DefaultTemplatePaymentInfo = ({
 
   const rows: [string, string][] = [];
   if (info.bankName) rows.push(["Bank Name:", info.bankName]);
+  if (info.accountName) rows.push(["Account Name:", info.accountName]);
   if (info.accountNumber) rows.push(["Account Number:", info.accountNumber]);
   if (info.routingCode) rows.push(["Routing/SWIFT:", info.routingCode]);
   if (info.paymentMethods?.length)

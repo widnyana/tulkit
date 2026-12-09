@@ -22,6 +22,7 @@ const StripeTemplatePaymentInfo: React.FC<PaymentInfoProps> = ({
 
   const hasAnyInfo =
     (paymentInfo.bankName && paymentInfo.bankName.trim() !== "") ||
+    (paymentInfo.accountName && paymentInfo.accountName.trim() !== "") ||
     (paymentInfo.accountNumber && paymentInfo.accountNumber.trim() !== "") ||
     (paymentInfo.routingCode && paymentInfo.routingCode.trim() !== "") ||
     (paymentInfo.paymentMethods && paymentInfo.paymentMethods.length > 0) ||
@@ -42,6 +43,13 @@ const StripeTemplatePaymentInfo: React.FC<PaymentInfoProps> = ({
         <View style={s.paymentRow}>
           <Text style={s.paymentLabel}>Bank Name</Text>
           <Text style={s.body}>{paymentInfo.bankName}</Text>
+        </View>
+      )}
+
+      {paymentInfo.accountName && (
+        <View style={s.paymentRow}>
+          <Text style={s.paymentLabel}>Account Name</Text>
+          <Text style={s.body}>{paymentInfo.accountName}</Text>
         </View>
       )}
 

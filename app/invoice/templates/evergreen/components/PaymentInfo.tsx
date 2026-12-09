@@ -15,6 +15,7 @@ export const EvergreenTemplatePaymentInfo = ({
 
   const hasAnyInfo =
     (paymentInfo.bankName && paymentInfo.bankName.trim() !== "") ||
+    (paymentInfo.accountName && paymentInfo.accountName.trim() !== "") ||
     (paymentInfo.accountNumber && paymentInfo.accountNumber.trim() !== "") ||
     (paymentInfo.routingCode && paymentInfo.routingCode.trim() !== "") ||
     (paymentInfo.paymentMethods && paymentInfo.paymentMethods.length > 0) ||
@@ -29,6 +30,12 @@ export const EvergreenTemplatePaymentInfo = ({
         <View style={s.paymentRow}>
           <Text style={s.paymentLabel}>Bank</Text>
           <Text style={s.paymentValue}>{paymentInfo.bankName}</Text>
+        </View>
+      ) : null}
+      {paymentInfo.accountName ? (
+        <View style={s.paymentRow}>
+          <Text style={s.paymentLabel}>Account Name</Text>
+          <Text style={s.paymentValue}>{paymentInfo.accountName}</Text>
         </View>
       ) : null}
       {paymentInfo.accountNumber ? (

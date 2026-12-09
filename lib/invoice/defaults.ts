@@ -40,6 +40,7 @@ export function createDefaultInvoiceData(): InvoiceData {
     thousandSeparator: ".",
     paymentInfo: {
       bankName: "",
+      accountName: "",
       accountNumber: "",
       routingCode: "",
       paymentMethods: [],

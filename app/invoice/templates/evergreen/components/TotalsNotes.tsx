@@ -45,21 +45,12 @@ export const EvergreenTemplateTotalsNotes = ({
           <Text style={s.totalsLabel}>Subtotal</Text>
           <Text style={s.totalsValue}>{fmt(subtotal)}</Text>
         </View>
-        {/* Always render tax row to avoid reconciliation bugs */}
-        <View
-          style={[
-            s.totalsRow,
-            {
-              display:
-                invoiceData.taxEnabled && invoiceData.taxRate > 0
-                  ? "flex"
-                  : "none",
-            },
-          ]}
-        >
-          <Text style={s.totalsLabel}>Tax ({invoiceData.taxRate || 0}%)</Text>
-          <Text style={s.totalsValue}>{fmt(taxAmount)}</Text>
-        </View>
+        {invoiceData.taxEnabled && invoiceData.taxRate > 0 && (
+          <View style={s.totalsRow}>
+            <Text style={s.totalsLabel}>Tax ({invoiceData.taxRate}%)</Text>
+            <Text style={s.totalsValue}>{fmt(taxAmount)}</Text>
+          </View>
+        )}
         <View style={s.totalsDueRow}>
           <Text style={s.totalsDueLabel}>TOTAL DUE</Text>
           <Text style={s.totalsDueValue}>{fmt(total)}</Text>

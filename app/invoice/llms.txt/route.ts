@@ -63,7 +63,7 @@ The table below is the human summary of that schema.
 | thousandSeparator | string | "." | exactly 1 character |
 | notes | string | — | footer notes |
 | logo | string | — | base64 image data URI, see Images |
-| paymentInfo | object | — | \`{ bankName?, accountNumber?, routingCode?, paymentMethods?, paymentQRCode? }\` — \`paymentMethods\` is an array of up to 20 strings, \`paymentQRCode\` a base64 image data URI (see Images) |
+| paymentInfo | object | — | \`{ bankName?, accountName?, accountNumber?, routingCode?, paymentMethods?, paymentQRCode? }\` — \`paymentMethods\` is an array of up to 20 strings, \`paymentQRCode\` a base64 image data URI (see Images) |
 | showBranding | boolean | true | footer "generated with <host>"; only an explicit false hides it |
 
 Length caps: names 500, addresses 1000, emails 320, phones 50, invoiceNumber

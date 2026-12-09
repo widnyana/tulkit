@@ -33,25 +33,14 @@ export const DefaultTemplateTotalsSection = ({
         </Text>
       </View>
 
-      {/* Always render tax row to avoid reconciliation bugs */}
-      <View
-        style={[
-          styles.totalsRow,
-          {
-            display:
-              invoiceData.taxEnabled && invoiceData.taxRate > 0
-                ? "flex"
-                : "none",
-          },
-        ]}
-      >
-        <Text style={styles.totalsLabel}>
-          Tax ({invoiceData.taxRate || 0}%):
-        </Text>
-        <Text style={styles.value}>
-          {formatCurrency(taxAmount, currency, decimalSep, thousandSep)}
-        </Text>
-      </View>
+      {invoiceData.taxEnabled && invoiceData.taxRate > 0 && (
+        <View style={styles.totalsRow}>
+          <Text style={styles.totalsLabel}>Tax ({invoiceData.taxRate}%):</Text>
+          <Text style={styles.value}>
+            {formatCurrency(taxAmount, currency, decimalSep, thousandSep)}
+          </Text>
+        </View>
+      )}
 
       <View style={styles.totalsLastRow}>
         <Text style={styles.totalsLabel}>Total:</Text>

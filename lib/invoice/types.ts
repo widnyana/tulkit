@@ -22,6 +22,7 @@ export interface InvoiceRecipient {
 
 export interface PaymentInformation {
   bankName?: string;
+  accountName?: string; // name on the account, distinct from the bank's name
   accountNumber?: string;
   routingCode?: string; // SWIFT/routing number
   paymentMethods?: string[]; // e.g., ["Bank Transfer", "Credit Card", "PayPal"]

@@ -947,6 +947,28 @@ const InvoiceForm: React.FC<InvoiceFormProps> = ({
             />
           </div>
 
+          {/* Account Name */}
+          <div>
+            <Controller
+              name="paymentInfo.accountName"
+              control={control}
+              render={({ field }) => (
+                <div>
+                  <label className="block text-sm font-medium text-foreground mb-1">
+                    Account Name
+                  </label>
+                  <input
+                    {...field}
+                    type="text"
+                    maxLength={500}
+                    className="w-full px-3 py-2 border border-input rounded-md"
+                    placeholder="e.g., Acme Studio LLC"
+                  />
+                </div>
+              )}
+            />
+          </div>
+
           {/* Account Number */}
           <div>
             <Controller
@@ -1000,6 +1022,7 @@ const InvoiceForm: React.FC<InvoiceFormProps> = ({
           <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
             {[
               "Bank Transfer",
+              "ACH",
               "Credit Card",
               "PayPal",
               "Wire Transfer",
