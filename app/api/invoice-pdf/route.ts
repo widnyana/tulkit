@@ -22,6 +22,36 @@ const jsonError = (status: number, body: Record<string, unknown>) =>
     headers: { ...corsHeaders, "Content-Type": "application/json" },
   });
 
+// Content-Length is attacker-controlled (absent on chunked requests, or
+// just a lie), so it can't be the enforcement point — only a hint for the
+// early-exit above. Count real bytes off the stream and abort the moment
+// the cap is crossed, before buffering the rest.
+class BodyTooLargeError extends Error {}
+
+async function readBodyWithLimit(
+  request: NextRequest,
+  maxBytes: number,
+): Promise<string> {
+  const reader = request.body?.getReader();
+  if (!reader) return "";
+
+  const chunks: Uint8Array[] = [];
+  let received = 0;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    received += value.byteLength;
+    if (received > maxBytes) {
+      await reader.cancel();
+      throw new BodyTooLargeError();
+    }
+    chunks.push(value);
+  }
+  return new TextDecoder().decode(
+    chunks.length === 1 ? chunks[0] : Buffer.concat(chunks),
+  );
+}
+
 // @react-pdf/renderer uses dynamic requires (font engine, cmaps) that break
 // when bundled — keep it external to the server bundle.
 export const runtime = "nodejs";
@@ -38,8 +68,12 @@ export async function POST(request: NextRequest) {
 
   let body: unknown;
   try {
-    body = await request.json();
-  } catch {
+    const text = await readBodyWithLimit(request, MAX_BODY_BYTES);
+    body = JSON.parse(text);
+  } catch (err) {
+    if (err instanceof BodyTooLargeError) {
+      return jsonError(413, { error: "Request body too large" });
+    }
     return jsonError(400, { error: "Invalid JSON body" });
   }
 
