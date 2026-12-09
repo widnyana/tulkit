@@ -12,10 +12,17 @@ repos:
         stages: [pre-push]
 
       - id: pnpm-audit
-        # Audits pnpm-lock.yaml, the canonical lockfile (matches CI). bun.lock
-        # is tracked but stale and is not the source of truth.
+        # Audits pnpm-lock.yaml, the canonical lockfile (matches CI).
         name: dependency vuln scan (pnpm audit)
         entry: pnpm audit --audit-level=high
+        language: system
+        pass_filenames: false
+        stages: [pre-push]
+
+      - id: bun-audit
+        # Audits bun.lock, the tracked secondary lockfile.
+        name: dependency vuln scan (bun audit)
+        entry: bun audit
         language: system
         pass_filenames: false
         stages: [pre-push]
