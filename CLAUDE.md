@@ -14,7 +14,7 @@ Agents and meta7 sessions load `.harness/ctx/.tulkit.context` before working. It
 
 ## Commands
 
-Package manager is **pnpm** (pinned 11.21.0 via `.tool-versions`; Node 22 in CI).
+Package manager is **pnpm** (pinned via `mise.toml`; Node 22 too).
 
 - `pnpm dev` — dev server (Turbopack; Node inspector enabled)
 - `pnpm build` — production build (Turbopack). Also the type gate: `ignoreBuildErrors: false`, so types must pass.

@@ -36,7 +36,7 @@ One honest exception: the JSON Schema Visualizer can resolve `$ref`s pointing at
 
 ## Development
 
-Requires Node and [pnpm](https://pnpm.io/) (both pinned in `.tool-versions` — `pnpm install` picks up the right versions via mise or a compatible tool manager).
+Requires Node and [pnpm](https://pnpm.io/) (both pinned in `mise.toml` — `pnpm install` picks up the right versions via mise or a compatible tool manager).
 
 ```sh
 pnpm install
