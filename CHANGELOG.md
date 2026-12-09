@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.2.3] - 2026-12-09
+
+### Other
+
+- 82434a2 chore(deps): apply remaining dependabot bumps (#74)
+
 ## [1.2.2] - 2026-12-09
 
 ### Other
