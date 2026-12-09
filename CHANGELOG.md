@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.2.2] - 2026-12-09
+
+### Other
+
+- f262f08 chore(deps): batch land dependabot PRs #65-#72 (#73)
+
 ## [1.2.1] - 2026-12-09
 
 ### Bug Fixes
