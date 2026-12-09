@@ -1,6 +1,7 @@
 "use client";
 
 import type { InvoiceData } from "@/lib/invoice/types";
+import { invoiceDataSchema } from "@/lib/invoice/validation";
 import dynamic from "next/dynamic";
 import type React from "react";
 
@@ -23,17 +24,11 @@ interface InvoicePDFPreviewProps {
 const InvoicePDFPreview: React.FC<InvoicePDFPreviewProps> = ({
   invoiceData,
 }) => {
-  const hasValidData = Boolean(
-    invoiceData.sender?.name?.trim() &&
-      invoiceData.sender?.address?.trim() &&
-      invoiceData.recipient?.name?.trim() &&
-      invoiceData.recipient?.address?.trim() &&
-      invoiceData.invoiceNumber?.trim() &&
-      invoiceData.issueDate?.trim() &&
-      invoiceData.dueDate?.trim() &&
-      Array.isArray(invoiceData.items) &&
-      invoiceData.items.length > 0,
-  );
+  // Same gate the API and the download button use — a hand-rolled subset
+  // of required fields drifted from the real schema before (it never
+  // checked sender.phone, for one), leaving the preview showing stale data
+  // while silently failing to save for a reason the user couldn't see.
+  const hasValidData = invoiceDataSchema.safeParse(invoiceData).success;
 
   if (!hasValidData) {
     return (

@@ -1,6 +1,7 @@
 "use client";
 
 import type { InvoiceData } from "@/lib/invoice/types";
+import { invoiceDataSchema } from "@/lib/invoice/validation";
 import { saveAs } from "file-saver";
 import { Download } from "lucide-react";
 import type React from "react";
@@ -16,9 +17,10 @@ const InvoiceDownloadButton: React.FC<InvoiceDownloadButtonProps> = ({
   invoiceData,
 }) => {
   const [isGenerating, setIsGenerating] = useState(false);
-  const hasValidData = Boolean(
-    invoiceData.sender.name && invoiceData.recipient.name,
-  );
+  // Same schema the preview and the API gate on — this used to only check
+  // sender.name/recipient.name, so a PDF could download with no address,
+  // no dates, and zero line items while the preview said "fill in details".
+  const hasValidData = invoiceDataSchema.safeParse(invoiceData).success;
 
   const handleDownload = async () => {
     if (isGenerating) return;
