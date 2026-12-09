@@ -15,6 +15,9 @@
     "test:e2e": "playwright test",
     "prepare": "[ -e .git ] && git config core.hooksPath .githooks || true"
   },
+  "overrides": {
+    "dompurify": "^3.5.0"
+  },
   "dependencies": {
     "@hookform/resolvers": "7.0.6",
     "@mdx-js/loader": "^3.1.1",

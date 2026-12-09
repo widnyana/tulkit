@@ -11,10 +11,11 @@ repos:
         pass_filenames: false
         stages: [pre-push]
 
-      - id: bun-audit
-        # needs bun.lock (untracked); fresh clones fail — bypass: --no-verify
-        name: dependency vuln scan (bun audit)
-        entry: bun audit
+      - id: pnpm-audit
+        # Audits pnpm-lock.yaml, the canonical lockfile (matches CI). bun.lock
+        # is tracked but stale and is not the source of truth.
+        name: dependency vuln scan (pnpm audit)
+        entry: pnpm audit --audit-level=high
         language: system
         pass_filenames: false
         stages: [pre-push]

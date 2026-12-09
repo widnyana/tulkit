@@ -11,6 +11,9 @@ allowBuilds:
 overrides:
   picomatch: ^2.3.2
   nanoid: ^3.3.18
+  # Force patched DOMPurify (SAFE_FOR_TEMPLATES bypass GHSAs qm7q-q8h9-jg8q,
+  # hrxw-jjj6-2g2j) under mermaid's ^3.4.12 range.
+  dompurify: ^3.5.0
 
 minimumReleaseAgeExclude:
   - effect@4.1.5
