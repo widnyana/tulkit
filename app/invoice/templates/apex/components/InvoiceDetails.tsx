@@ -1,3 +1,4 @@
+import { parseInvoiceDate } from "@/lib/invoice/parseInvoiceDate";
 import type { InvoiceData } from "@/lib/invoice/types";
 import { Text, View } from "@react-pdf/renderer";
 import { apexTemplateStyles as s } from "../styles";
@@ -10,7 +11,7 @@ export const ApexTemplateInvoiceDetails = ({
   invoiceData,
 }: InvoiceDetailsProps) => {
   const formatDate = (dateString: string) => {
-    const date = new Date(dateString);
+    const date = parseInvoiceDate(dateString);
     return date.toLocaleDateString("en-US", {
       year: "numeric",
       month: "long",

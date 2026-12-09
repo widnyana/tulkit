@@ -1,3 +1,4 @@
+import { parseInvoiceDate } from "@/lib/invoice/parseInvoiceDate";
 import type { InvoiceData } from "@/lib/invoice/types";
 import { Text, View } from "@react-pdf/renderer";
 import { stripeTemplateStyles as s } from "../styles";
@@ -21,7 +22,7 @@ export const StripeTemplateInvoiceDetails = ({
         <Text style={[s.label, s.mb2]}>Invoice Date</Text>
         <Text style={s.body}>
           {invoiceData.issueDate
-            ? new Date(invoiceData.issueDate).toLocaleDateString()
+            ? parseInvoiceDate(invoiceData.issueDate).toLocaleDateString()
             : ""}
         </Text>
       </View>
@@ -29,7 +30,7 @@ export const StripeTemplateInvoiceDetails = ({
         <Text style={[s.label, s.mb2]}>Due Date</Text>
         <Text style={s.body}>
           {invoiceData.dueDate
-            ? new Date(invoiceData.dueDate).toLocaleDateString()
+            ? parseInvoiceDate(invoiceData.dueDate).toLocaleDateString()
             : ""}
         </Text>
       </View>

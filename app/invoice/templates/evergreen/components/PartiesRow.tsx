@@ -1,3 +1,4 @@
+import { parseInvoiceDate } from "@/lib/invoice/parseInvoiceDate";
 import type { InvoiceData } from "@/lib/invoice/types";
 import { Text, View } from "@react-pdf/renderer";
 import { evergreenTemplateStyles as s } from "../styles";
@@ -7,7 +8,7 @@ interface PartiesRowProps {
 }
 
 const formatDate = (dateString: string) => {
-  const date = new Date(dateString);
+  const date = parseInvoiceDate(dateString);
   return Number.isNaN(date.getTime())
     ? ""
     : date.toLocaleDateString("en-US", {

@@ -1,3 +1,4 @@
+import { parseInvoiceDate } from "@/lib/invoice/parseInvoiceDate";
 import type { InvoiceData } from "@/lib/invoice/types";
 import { Text, View } from "@react-pdf/renderer";
 import { defaultTemplateStyles } from "../styles";
@@ -87,7 +88,7 @@ export const DefaultTemplateDetailsSection = ({
         >
           Date:{" "}
           {invoiceData.issueDate
-            ? new Date(invoiceData.issueDate).toLocaleDateString()
+            ? parseInvoiceDate(invoiceData.issueDate).toLocaleDateString()
             : ""}
         </Text>
         <Text
@@ -98,7 +99,7 @@ export const DefaultTemplateDetailsSection = ({
         >
           Due:{" "}
           {invoiceData.dueDate
-            ? new Date(invoiceData.dueDate).toLocaleDateString()
+            ? parseInvoiceDate(invoiceData.dueDate).toLocaleDateString()
             : ""}
         </Text>
       </View>
