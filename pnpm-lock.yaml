@@ -71,8 +71,8 @@ importers:
         specifier: ^2.0.5
         version: 2.0.5
       gpx-builder:
-        specifier: 6.0.0
-        version: 6.0.0
+        specifier: 6.1.0
+        version: 6.1.0
       lucide-react:
         specifier: ^1.73.0
         version: 1.73.0(@types/react@19.3.0)(react@19.3.1)
@@ -171,6 +171,9 @@ packages:
   '@babel/runtime@7.29.7':
     resolution: {integrity: sha512-Nq8OhGWiZIZGV6hLHoyAKLLcJihP/xFeBMGJoUrxTX2psI8dCifzLhZISFb+VWS3wFMRDmCGw5R+dOySCqPLhw==}
     engines: {node: '>=6.9.0'}
+
+  '@babel/runtime@8.1.5':
+    resolution: {integrity: sha512-XR0q8unX25uRjgbf0N34x/Tn8KCOkRnipHql9RNQZZ9pAgkmrps/C/sdnKPeNj9jIXQjE/cwQOBXRXB8b/LtRA==}
 
   '@biomejs/biome@2.6.8':
     resolution: {integrity: sha512-kqZUFvX6/aYQOmzfRN5ANcfNS9wLH4aHLWWP/dQKyhRZVoA6rdWszA7DGugFcxPbMiznUyVYyukVl+ExZN4PQA==}
@@ -2254,8 +2257,8 @@ packages:
   gl-matrix@3.4.4:
     resolution: {integrity: sha512-latSnyDNt/8zYUB6VIJ6PCh2jBjJX6gnDsoCZ7LyW7GkqrD51EWwa9qCoGixj8YqBtETQK/xY7OmpTF8xz1DdQ==}
 
-  gpx-builder@6.0.0:
-    resolution: {integrity: sha512-BEy6OsO7QUptMeHFx21BpggcB0kShX5OaNcSyXq9khBN3t7K71NyRSkAfRk3GJOGZxUzFxcw6jeYQBjxKp/G5g==}
+  gpx-builder@6.1.0:
+    resolution: {integrity: sha512-5HxlkxTOxDzNif7nHOqWtOWEGv+PLQvVUX1LHvh+tcymKhdV5uM3gB6TzvjmM5aIivftX9Uis4IsQ3SrR4qx6Q==}
 
   graceful-fs@4.2.12:
     resolution: {integrity: sha512-iuyGF2E4oafQfPsRrG2wtY2ILupMhvtdrhzrxB+0VcjsPpSPttpfYdjnGFGsTi5MaJFjI1jOKHPQ6UTbTj9TAw==}
@@ -3159,6 +3162,8 @@ snapshots:
       tinyexec: 1.3.1
 
   '@babel/runtime@7.29.7': {}
+
+  '@babel/runtime@8.1.5': {}
 
   '@biomejs/biome@2.6.8':
     optionalDependencies:
@@ -4963,9 +4968,9 @@ snapshots:
 
   gl-matrix@3.4.4: {}
 
-  gpx-builder@6.0.0:
+  gpx-builder@6.1.0:
     dependencies:
-      '@babel/runtime': 7.29.7
+      '@babel/runtime': 8.1.5
       xmlbuilder2: 4.0.3
 
   graceful-fs@4.2.12: {}
