@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.2.7] - 2026-12-18
+
+### Other
+
+- 94932bc chore(deps): bump @next/mdx from 16.4.6 to 16.5.0 (#80)
+
 ## [1.2.6] - 2026-12-18
 
 ### Other
