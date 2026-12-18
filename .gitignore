@@ -63,3 +63,6 @@ skills-lock.json
 .prompt
 .gpx-sym
 graphify-out/
+
+# mediapipe wasm (copied by scripts/copy-mediapipe.mjs on install)
+/public/mediapipe/wasm/
