@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.2.6] - 2026-12-18
+
+### Other
+
+- 70c7d06 chore(deps): bump next from 16.4.6 to 16.5.0 (#81)
+
 ## [1.2.5] - 2026-12-18
 
 ### Other
