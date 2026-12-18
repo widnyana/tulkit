@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.2.5] - 2026-12-18
+
+### Other
+
+- 0a24284 chore(deps): bump gpx-builder from 6.0.0 to 6.1.0 (#83)
+
 ## [1.2.4] - 2026-12-09
 
 ### Bug Fixes
