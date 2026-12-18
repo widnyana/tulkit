@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.3.0] - 2026-12-18
+
+### Features
+
+- b4e9f37 feat(bike-fit): add bike fit knee angle tool (#55)
+
+### Other
+
+- 173a833 chore(deps-dev): bump @types/react from 19.3.0 to 19.3.3 (#76)
+- bceeeb9 chore(deps): bump actions/setup-node from 7.1.0 to 7.2.0 (#75)
+- d6cc472 chore(deps-dev): bump baseline-browser-mapping from 2.11.38 to 2.11.44 (#77)
+- b832310 chore(deps): bump tailwind-merge from 3.7.0 to 3.7.3 (#78)
+
 ## [1.2.8] - 2026-12-18
 
 ### Other
