@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.3.1] - 2026-12-18
+
+### Other
+
+- 41515a0 chore(deps): bump mermaid from 12.3.0 to 12.4.1 (#82)
+
 ## [1.3.0] - 2026-12-18
 
 ### Features
