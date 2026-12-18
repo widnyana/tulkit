@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.2.7] - 2026-12-18
+
+### Other
+
+- 94932bc chore(deps): bump @next/mdx from 16.4.6 to 16.5.0 (#80)
+
+## [1.2.6] - 2026-12-18
+
+### Other
+
+- 70c7d06 chore(deps): bump next from 16.4.6 to 16.5.0 (#81)
+
+## [1.2.5] - 2026-12-18
+
+### Other
+
+- 0a24284 chore(deps): bump gpx-builder from 6.0.0 to 6.1.0 (#83)
+
 ## [1.2.4] - 2026-12-09
 
 ### Bug Fixes
