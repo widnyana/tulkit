@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.2.8] - 2026-12-18
+
+### Other
+
+- cde5b3c chore(deps): bump effect from 4.1.5 to 4.2.1 (#79)
+
 ## [1.2.7] - 2026-12-18
 
 ### Other
