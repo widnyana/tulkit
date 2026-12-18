@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.2.9] - 2026-12-18
+
+### Other
+
+- b832310 chore(deps): bump tailwind-merge from 3.7.0 to 3.7.3 (#78)
+
 ## [1.2.8] - 2026-12-18
 
 ### Other
